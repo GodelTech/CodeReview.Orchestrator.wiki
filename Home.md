@@ -1,4 +1,4 @@
-# What is CodeReview.Orchestrator?
+## What is CodeReview.Orchestrator?
 
 `CodeReview.Orchestrator` is command line tool creating, executing and destroing Docker containers according to workflow defined by manifest.
 
@@ -8,7 +8,7 @@ Tools like `Docker Swarm`, `Kubernetes`, `Docker Compose` are suitable for orche
 
 `CodeReview.Orchestrator` uses YAML format to describe activities and their settings which need to be executed as part of workflow. I addition to container orchestration it's possible to create volumes which are mounted to each container. These volumes are used to share state between different containers. `CodeReview.Orchestrator` supports import and export of files and folders located on computer running this tool. 
 
-# Main Terms
+## Main Terms
 
 In order to understand available functionality number of terms needs to be defined and described:
 
@@ -18,4 +18,8 @@ In order to understand available functionality number of terms needs to be defin
 * **Requirement** is tag or operating system associated with activity. Each activity might have any number of tags and only one operating system requirement. This information is used to find matching Docker engine.
 * **Docker Engine** is information about Docker API endpoints which can be used to execute workflow. Orchestrator supports workflows which use different Docker Engines for different activities. Volumes are exported and importer when Docker engine switch is detected during workflow execution.
 
+These terms are used by documentation to describe details of workflow execution.
 
+## Execution Workflow Illustration
+
+Simplified sequence diagram of execution workflow can be found beflow.
