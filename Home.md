@@ -22,4 +22,15 @@ These terms are used by documentation to describe details of workflow execution.
 
 ## Execution Workflow Illustration
 
-Simplified sequence diagram of execution workflow can be found beflow.
+Simplified sequence diagram of execution workflow can be found beflow:
+
+![Execution Workflow](./Diagrams/Execution-Workflow/Execution Workflow.png)
+
+## Demployment Model of CodeReview.Orchestrator
+
+At the moment `CodeReview.Orchestrator` is availe in the following sources:
+
+* Docker Image
+* Dotnet CLI tool
+
+

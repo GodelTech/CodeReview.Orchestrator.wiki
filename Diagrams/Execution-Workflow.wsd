@@ -1,0 +1,21 @@
+@startuml
+
+title Execution Workflow
+
+Orchestrator -> Docker: Create Volumes
+Orchestrator -> Docker: Import content of "Imports" folder
+
+loop For each activity in manifest
+
+Orchestrator -> Docker: Create activity container
+Orchestrator -> Docker: Mount volumes
+Orchestrator -> Docker: Start container
+Orchestrator -> Docker: Wait for container to exit
+Orchestrator -> Docker: Destroy container
+
+end
+
+Orchestrator -> Docker: Export content of "Artifacts" volume
+Orchestrator -> Docker: Destroy volumes
+
+@enduml
