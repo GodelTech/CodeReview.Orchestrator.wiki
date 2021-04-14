@@ -20,7 +20,7 @@ In order to understand available functionality number of terms needs to be defin
 
 These terms are used by documentation to describe details of workflow execution.
 
-## Execution Workflow Illustration
+## Execution Workflow Diagram
 
 Simplified sequence diagram of execution workflow can be found beflow:
 
