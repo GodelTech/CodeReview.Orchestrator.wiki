@@ -24,13 +24,13 @@ These terms are used by documentation to describe details of workflow execution.
 
 Simplified sequence diagram of execution workflow can be found beflow:
 
-![Execution Workflow](./Diagrams/Execution-Workflow/Execution Workflow.png)
+![Execution Workflow](https://raw.githubusercontent.com/wiki/GodelTech/CodeReview.Orchestrator/Diagrams/Execution-Workflow/Execution%20Workflow.png)
 
 ## Demployment Model of CodeReview.Orchestrator
 
 At the moment `CodeReview.Orchestrator` is availe in the following sources:
 
-* Docker Image
-* Dotnet CLI tool
+* [Docker Image](https://hub.docker.com/repository/docker/godeltech/codereview.orchestrator)
+* [Dotnet CLI tool](https://www.nuget.org/packages/GodelTech.CodeReview.Orchestrator/)
 
 
