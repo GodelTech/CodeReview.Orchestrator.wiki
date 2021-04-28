@@ -1,9 +1,54 @@
 ## Quick Start
 
+Draft of workflow template can be created using the following command:
+
+```bash
+CodeReview.Orchestrator.exe new -o manifest.yaml
+```
+Output of this command may look as follows:
+
+```yaml
+imports:
+  folderPath: ./imports
+sources:
+  folderPath: ./src
+artifacts:
+  folderPath: ./artifacts
+  exportOnCompletion: true
+variables:
+  MY_VAR_1: Value1
+  MY_VAR_2: Value2
+activities:
+  git:
+    image: dragon/jetbrains
+    environment:
+      MY_VAR_1: Value1
+      MY_VAR_2: Value2
+    volumes:
+      useWindowsDefaults: false
+      sources: /src
+      artifacts: /artifacts
+      imports: /imports
+    settings:
+      waitTimeoutSeconds: 3000
+    requirements:
+      os: Linux
+      features:
+      - feature1
+    command:
+    - mkdir
+    - /mydir
+```
+
+## Manifest Description
+
 Typical manifest may look as follows:
 
 ```yaml
-
+imports:
+  folderPath: ./imports
+sources:
+  folderPath: ./src
 artifacts:
   exportOnCompletion: true
 variables: 
@@ -34,8 +79,15 @@ activities:
     - ${var.srcPath}/
     - --mask
     - '*.roslyn.json'    
-    
+  
 ```
+
+## Manifest properties description
+
+TBD
+
+## Variables
+TBD
 
 ## Manifest Best Practices
 

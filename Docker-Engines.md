@@ -1,12 +1,12 @@
 ## Docker Engine Manifest
 
-Template Docker Engine manifest can be created using the following command:
+Template of Docker Engine manifest can be created using the following command:
 
 ```bash
 CodeReview.Orchestrator.exe new-engine-collection -o docker.yaml
 ```
 
-Output of this command may look as follows:
+File created by this command may look as follows:
 
 ```yaml
 defaultEngine: default
