@@ -139,6 +139,49 @@ Variable value can be defined in the following ways:
 
 **IMPORTANT:** Maximal recursion depth for environment variable expression evaluation is `100`. If recursion is deeper than specified value workflow execution is not started and execution is terminated with error.
 
+### Activities Section
+
+This section defines sequence of activities executed one by one by `CodeReview.Orchestrator`. Activities are defined as YAML dictionary. Key of this dictionary is named of activity.
+
+The following properties are available in activity definition:
+
+|Property|Mandatory|Description|
+|-|-|-|
+|`image`|`true`|Specifies Docker Image which needs to be used for container creation and execution . |
+|`environment`|`false`| Specifies list of environment variables which need to be passed to Docker Container. Variable expressions can be used to define values. E.g. `Literal ${var:var1} and ${env:MY_ENV_VAR}` is valid value of environment variable. |
+|`command`|`false`| List of command line parameters passed to Docker Container. Each element of list defines single parameter of command line. |
+|`requirements`|`false`| Requirements which need to be satisfied by Docker Engine. |
+|`volumes`|`false`| Volume mapping to Docker Container folders |
+|`settings`|`false`| Docker Containe execution parameters. |
+
+#### Volumes
+
+`volumes` section defines volume to folder mapping used for activity execution.
+
+|Property|Mandatory|Default Value|Description|
+|-|-|-|-|
+|`useWindowsDefaults`|`false`|`false`|Specifies if Windows paths must be used by default for folders used to mount values. |
+|`sources`|`false`|`/src` (`C:\src`)|Folder used to mount `sources` volume|
+|`imports`|`false`|`/imports` (`C:\imports`)|Folder used to mount `imports` volume|
+|`artifacts`|`false`|`/artifacts` (`C:\artifacts`)|Folder used to mount `artifacts` volume|
+
+#### Requirements
+
+`requirements` section contains the following properties:
+
+|Property|Mandatory|Default Value|Description|
+|-|-|-|-|
+|`os`|`false`|`null`|Defines operation sysytem type required to execute Docker Container. When `null` value is specified default Docker Engine is used to executed activity. |
+|`features`|`false`||List of features (tags) which need to be associated with Docker Engine executing activity. |
+
+#### Settings Section
+
+`settings` section defines Docker-specific settings used to limit resources consumed by activity.
+
+|Property|Mandatory|Default Value|Description|
+|-|-|-|-|
+|`waitTimeoutSeconds`|`false`|`900`|Docker Container execution timeout If analysis exceeds specified timeout Docker Container is terminated. Long running analysis needs to specify proper value here. |
+
 
 ## Manifest Best Practices
 
