@@ -109,10 +109,36 @@ activities:
 |`folderPath`|`false`|`./artifacts`|Specifies location of folder to export content of artifacts volume data. |
 |`exportOnCompletion`|`false`|`false`|Specifies if artifact volume needs to be exported or not after workflow execution is completed. |
 
+### Variables Section
 
+Variables section defines variables which can be used by other properties of manifest.
 
-## Variables
-TBD
+**IMPORTANT:** Variable values and expressions are evaluated once. This activity happens before workflow execution is started. Values can't be changed when workflow execution is in progress.
+
+This section is dictionary. Here is how variable definitions may look like:
+
+```yaml
+
+variables: 
+  srcPath: /src
+  var1: ${env:MY_ENV_VAR}
+  var2: ${var:var1}
+  var3: Literal and variable ${var:var1}
+  var3: Literal and variable ${var:var1} and environment variable ${env:MY_ENV_VAR}
+
+```
+
+Variable value can be defined in the following ways:
+
+* Liteval value. This is value which doesn't refer to any variable.
+* Environment variable which is available to `CodeReview.Orchestrator` process. This reference has the following syntax: `${env:MY_ENV_VAR}`. `MY_ENV_VAR` is name of environemnt variable to use. If value of enviroment variable is not defined empty string is used.
+* Reference to other variable. Reference has the following syntax: `${var:var1}`. `var` is name of variable defined in `variables` section.
+* Variable be defined as mix of literal and references to variables or environment variables: `Literal ${var:var1} and ${env:MY_ENV_VAR}`
+
+**NOTE:** Variable names are case-insensitive.
+
+**IMPORTANT:** Maximal recursion depth for environment variable expression evaluation is `100`. If recursion is deeper than specified value workflow execution is not started and execution is terminated with error.
+
 
 ## Manifest Best Practices
 
