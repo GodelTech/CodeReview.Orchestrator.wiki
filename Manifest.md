@@ -82,9 +82,34 @@ activities:
   
 ```
 
-## Manifest properties description
+## Manifest Properties
 
-TBD
+### Imports Section
+
+`imports` section defines settings used to initialize `imports` volume. List of properties can be found in the following table:
+
+|Property|Mandatory|Default Value|Description|
+|-|-|-|-|
+|`folderPath`|`false`|`./imports`|Specifies location of folder to import into `imports` container. If relative path is specified manifest location is used as current directory. If folder specified in this property doesn't exist no import is performed. |
+
+### Sources Section
+
+`sources` section defines settings used to initialize `sources` volume. List of properties can be found in the following table:
+
+|Property|Mandatory|Default Value|Description|
+|-|-|-|-|
+|`folderPath`|`false`|`./src`|Specifies location of folder to import into `src` container. If relative path is specified manifest location is used as current directory. If folder specified in this property doesn't exist no import of source code is performed. |
+
+### Artifacts Section
+
+`artifacts` section defines settings used to initialize `artifacts` volume. List of properties can be found in the following table:
+
+|Property|Mandatory|Default Value|Description|
+|-|-|-|-|
+|`folderPath`|`false`|`./artifacts`|Specifies location of folder to export content of artifacts volume data. |
+|`exportOnCompletion`|`false`|`false`|Specifies if artifact volume needs to be exported or not after workflow execution is completed. |
+
+
 
 ## Variables
 TBD
