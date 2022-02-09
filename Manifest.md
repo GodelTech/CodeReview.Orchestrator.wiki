@@ -8,13 +8,19 @@ CodeReview.Orchestrator.exe new -o manifest.yaml
 Output of this command may look as follows:
 
 ```yaml
-imports:
-  folderPath: ./imports
-sources:
-  folderPath: ./src
-artifacts:
-  folderPath: ./artifacts
-  exportOnCompletion: true
+volumes:
+  imports:
+    readOnly: false
+    targetFolder: /imports
+    folderToImport: ./imports
+  sources:
+    readOnly: true
+    targetFolder: /src
+    folderToImport: ./src
+  artifacts:
+    readOnly: false
+    targetFolder: /artifacts
+    folderToOutput: ./artifacts
 variables:
   MY_VAR_1: Value1
   MY_VAR_2: Value2
@@ -25,16 +31,51 @@ activities:
       MY_VAR_1: Value1
       MY_VAR_2: Value2
     volumes:
-      useWindowsDefaults: false
-      sources: /src
-      artifacts: /artifacts
-      imports: /imports
+      sources:
+        readOnly: true
+        targetFolder: /sources
     settings:
       waitTimeoutSeconds: 3000
     requirements:
       os: Linux
       features:
       - feature1
+    command:
+    - mkdir
+    - /mydir
+  resharper:
+    image: dragon/jetbrains
+    environment:
+      MY_VAR_1: Value1
+      MY_VAR_2: Value2
+    volumes:
+      sources:
+        readOnly: true
+        targetFolder: C:\src
+      imports:
+        readOnly: true
+        targetFolder: C:\imports
+      artifacts:
+        readOnly: true
+        targetFolder: C:\artifacts
+    settings:
+      waitTimeoutSeconds: 3000
+    requirements:
+      os: Windows
+      features:
+      - feature2
+      - feature3
+    command:
+    - mkdir
+    - /mydir
+  roslyn:
+    image: dragon/roslyn
+    environment:
+      MY_VAR_1: Value1
+      MY_VAR_2: Value2
+    volumes: {}
+    settings:
+      waitTimeoutSeconds: 3000
     command:
     - mkdir
     - /mydir
@@ -46,12 +87,18 @@ Typical manifest may look as follows:
 
 ```yaml
 imports:
-  folderPath: ./imports
+    readOnly: false
+    targetFolder: /imports
+    folderToImport: ./imports
 sources:
-  folderPath: ./src
+  readOnly: true
+  targetFolder: /src
+  folderToImport: ./src
 artifacts:
-  exportOnCompletion: true
-variables: 
+  readOnly: false
+  targetFolder: /artifacts
+  folderToOutput: ./artifacts
+variables:
   srcPath: /src
 activities:
   git:
@@ -60,13 +107,15 @@ activities:
       GIT_REPOSITORY_URL: https://github.com/GodelTech/CodeReview.Orchestrator.git
       GIT_BRANCH: main
     volumes:
-      sources: ${var.srcPath}
+      sources:
+        targetFolder: ${var.srcPath}
   roslyn:
     image: godeltech/codereview.analyzers.roslyn
     environment:
       SOLUTION_FILE_PATH: /src/CodeReview.Orchestrator.sln
     volumes:
-      sources: ${var.srcPath}
+      sources:
+        targetFolder: ${var.srcPath}
   roslyn-converter:
     image: godeltech/codereview.file-converter
     command:
@@ -78,36 +127,37 @@ activities:
     - --src
     - ${var.srcPath}/
     - --mask
-    - '*.roslyn.json'    
-  
+    - '*.roslyn.json'
 ```
 
 ## Manifest Properties
 
-### Imports Section
+### Volumes Section
 
-`imports` section defines settings used to initialize `imports` volume. List of properties can be found in the following table:
+`volumes` section defines shared volumes across activities. Volume can be overridden for specific activity. Example if need to specify the different `targetFolder` for a activity, volume can be overridden as follow:
 
-|Property|Mandatory|Default Value|Description|
-|-|-|-|-|
-|`folderPath`|`false`|`./imports`|Specifies location of folder to import into `imports` container. If relative path is specified manifest location is used as current directory. If folder specified in this property doesn't exist no import is performed. |
+```yaml
+sources:
+  readOnly: true
+  targetFolder: /src
+  folderToImport: ./src
+activities:
+  git:
+    image: godeltech/codereview.tools.gitprovider
+    environment:
+      GIT_REPOSITORY_URL: https://github.com/GodelTech/CodeReview.Orchestrator.git
+      GIT_BRANCH: main
+    volumes:
+      sources:
+        targetFolder: /source
+```
 
-### Sources Section
-
-`sources` section defines settings used to initialize `sources` volume. List of properties can be found in the following table:
-
-|Property|Mandatory|Default Value|Description|
-|-|-|-|-|
-|`folderPath`|`false`|`./src`|Specifies location of folder to import into `src` container. If relative path is specified manifest location is used as current directory. If folder specified in this property doesn't exist no import of source code is performed. |
-
-### Artifacts Section
-
-`artifacts` section defines settings used to initialize `artifacts` volume. List of properties can be found in the following table:
-
-|Property|Mandatory|Default Value|Description|
-|-|-|-|-|
-|`folderPath`|`false`|`./artifacts`|Specifies location of folder to export content of artifacts volume data. |
-|`exportOnCompletion`|`false`|`false`|Specifies if artifact volume needs to be exported or not after workflow execution is completed. |
+| Property         | Mandatory | Default Value | Description                                           |
+|------------------|-----------|---------------|-------------------------------------------------------|
+| `readOnly`       | `false`   | `true`        | Specifies is a volume will be created as a read-only  |
+| `targetFolder`   | `true`    | NONE          | Specifies the location of the folder in the container |
+| `folderToOutput` | `false`   | `Null`        | Specifies the location of the folder to export content of volume data. If `Null` the export action will be skipped |
+| `folderToImport` | `false`   | `Null`        | Specifies location of folder to import into container volume. If `Null` the import action will be skipped |
 
 ### Variables Section
 
@@ -151,19 +201,19 @@ The following properties are available in activity definition:
 |`environment`|`false`| Specifies list of environment variables which need to be passed to Docker Container. Variable expressions can be used to define values. E.g. `Literal ${var:var1} and ${env:MY_ENV_VAR}` is valid value of environment variable. |
 |`command`|`false`| List of command line parameters passed to Docker Container. Each element of list defines single parameter of command line. |
 |`requirements`|`false`| Requirements which need to be satisfied by Docker Engine. |
-|`volumes`|`false`| Volume mapping to Docker Container folders |
+|`volumes`|`false`| Volumes mapping to Docker Container folders |
 |`settings`|`false`| Docker Containe execution parameters. |
 
 #### Volumes
 
-`volumes` section defines volume to folder mapping used for activity execution.
+`volumes` section defines volumes for the activity. Can specify an override for shared volumes, and can also specify a new volume for the current action.
 
-|Property|Mandatory|Default Value|Description|
-|-|-|-|-|
-|`useWindowsDefaults`|`false`|`false`|Specifies if Windows paths must be used by default for folders used to mount values. |
-|`sources`|`false`|`/src` (`C:\src`)|Folder used to mount `sources` volume|
-|`imports`|`false`|`/imports` (`C:\imports`)|Folder used to mount `imports` volume|
-|`artifacts`|`false`|`/artifacts` (`C:\artifacts`)|Folder used to mount `artifacts` volume|
+| Property         | Mandatory | Default Value | Description                                           |
+|------------------|-----------|---------------|-------------------------------------------------------|
+| `readOnly`       | `false`   | `true`        | Specifies is a volume will be created as a read-only  |
+| `targetFolder`   | `true`    | NONE          | Specifies the location of the folder in the container |
+| `folderToOutput` | `false`   | `Null`        | Specifies the location of the folder to export content of volume data. If `Null` the export action will be skipped |
+| `folderToImport` | `false`   | `Null`        | Specifies location of folder to import into container volume. If `Null` the import action will be skipped |
 
 #### Requirements
 
