@@ -78,5 +78,41 @@ Is Default: true. Runs workflow defined by manifest file.
 
 
     
+## Docker Engines with Authentication
 
+Example with Basic Authentication (engines.yaml)
+```
+engines:
+  engine_name:
+    os:
+    url:
+    workerImage:
+    authType: Basic
+    basicAuthCredentials:
+        username: 
+        password:
+```
+
+Example with X509 Authentication (engines.yaml)
+```
+engines:
+  engine_name:
+    os:
+    url:
+    workerImage:
+    authType: X509
+    certificateCredentials:
+        fileName:
+        password:
+```
+
+Example without Authentication (engines.yaml)
+```
+engines:
+  engine_name:
+    os:
+    url:
+    workerImage:
+    authType: None
+```
 
