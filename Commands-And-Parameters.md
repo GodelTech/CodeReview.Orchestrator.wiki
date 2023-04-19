@@ -10,7 +10,7 @@ Is Default: false. Validates specified manifest.
 
 | Arguments     | Key       | Required   | Description argument      |
 | ------------- | --------- | ---------- | ------------------------- |
-| --file | -f | true | Path to workflow file |
+| --file | -f | true | Path to workflow file or url |
 | --output | -o | true | Path workflow definition containing all resolved variables |
 
 
@@ -71,7 +71,7 @@ Is Default: true. Runs workflow defined by manifest file.
 
 | Arguments     | Key       | Required   | Description argument      |
 | ------------- | --------- | ---------- | ------------------------- |
-| --file | -f | true | Path to workflow file |
+| --file | -f | true | Path to workflow file or url |
 | --docker-engines | -d | false | Docker Engine collection file path |
 | --behavior | -b | false | Defines behavior of Docker Image loading |
 | --exit | -e | false | Terminates execution of program after images are Docker Images are downloaded |
